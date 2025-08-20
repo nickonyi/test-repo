@@ -1,0 +1,39 @@
+/* Container styling */
+.container {
+  display: flex;
+  flex-wrap: wrap; /* Allows wrapping if needed */
+}
+
+/* Default styling for divs */
+.container > div {
+  flex: 1; /* Equal width for all divs */
+  min-width: 0; /* Prevents overflow issues */
+  box-sizing: border-box; /* Includes padding/border in width */
+  padding: 20px;
+}
+
+/* Desktop layout (default) */
+.left-div,
+.center-div,
+.right-div {
+  display: flex;
+}
+
+/* Tablet and Mobile layout */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* Stack divs vertically */
+  }
+
+  .left-div {
+    order: -1; /* Moves left divs to the top */
+  }
+
+  .center-div {
+    order: 0; /* Center div stays below left divs */
+  }
+
+  .right-div {
+    order: 1; /* Right div stays at the bottom */
+  }
+}

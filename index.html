@@ -3,21 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="index.js" defer></script>
-    <title>Test work</title>
+    <style>
+      /* Container styling */
+      .container {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      /* Default styling for divs */
+      .container > div {
+        flex: 1; /* Equal width on desktop */
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      /* Visual distinction for clarity */
+      .left-content {
+        background-color: #f0f0f0;
+      }
+      .center-content {
+        background-color: #e0e0e0;
+      }
+      .right-content {
+        background-color: #d0d0d0;
+      }
+
+      /* Tablet layout */
+      @media (max-width: 768px) {
+        .container {
+          flex-wrap: wrap; /* Allow left and right to sit side-by-side */
+        }
+
+        .left-content {
+          flex: none; /* Disable flex grow/shrink */
+          width: calc(50% - 20px); /* Half width, accounting for padding */
+          order: 1; /* Top, left side */
+        }
+
+        .right-content {
+          flex: none; /* Disable flex grow/shrink */
+          width: calc(50% - 20px); /* Half width, accounting for padding */
+          order: 2; /* Top, right side */
+        }
+
+        .center-content {
+          flex: none; /* Disable flex grow/shrink */
+          width: 100%; /* Full width below */
+          order: 3; /* Below left and right */
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- Trigger Button -->
-    <button onclick="openModal()">Open Modal</button>
-
-    <!-- Modal Structure -->
-    <div id="modal" class="modal">
-      <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Modal Title</h2>
-        <p>This is a modal window.</p>
-      </div>
+    <div class="container">
+      <div class="left-content">Left Content</div>
+      <div class="center-content">Center Content</div>
+      <div class="right-content">Right Content</div>
     </div>
   </body>
 </html>
